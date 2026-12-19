@@ -15,7 +15,7 @@ app.get('/todos', (req, res) => {
 });
 
 // BONUS: GET active (incomplete) todos
-app.get('/todos', (req, res) => {
+app.('/todos', (req, res) => {
   if (req.query.active !== undefined) {
     const activeTodos = todos.filter(todo => !todo.completed);
     return res.status(200).json(activeTodos);
