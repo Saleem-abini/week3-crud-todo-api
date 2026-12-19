@@ -15,9 +15,13 @@ app.get('/todos', (req, res) => {
 });
 
 // BONUS: GET active (incomplete) todos
-app.get('/todos/active', (req, res) => {
-  const activeTodos = todos.filter(todo => !todo.completed);
-  res.status(200).json(activeTodos);
+app.get('/todos', (req, res) => {
+  if (req.query.active !== undefined) {
+    const activeTodos = todos.filter(todo => !todo.completed);
+    return res.status(200).json(activeTodos);
+  }
+
+  res.status(200).json(todos);
 });
 
 // GET single todo
