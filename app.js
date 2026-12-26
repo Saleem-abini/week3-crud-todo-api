@@ -10,12 +10,13 @@ let todos = [
 ];
 
 // GET all todos
+// GET all todos
 app.get('/todos', (req, res) => {
   res.status(200).json(todos);
 });
 
 // BONUS: GET active (incomplete) todos
-app.('/todos', (req, res) => {
+app.get('/todos', (req, res) => {
   if (req.query.active !== undefined) {
     const activeTodos = todos.filter(todo => !todo.completed);
     return res.status(200).json(activeTodos);
